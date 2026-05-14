@@ -116,4 +116,21 @@ class ApiController extends Controller
             200
         );
     }
+
+    public function deleteClient($id) {
+        
+        //Get client data by id:
+        $client = Client::find($id);
+        
+        $client->delete();
+
+        return response()->json(
+            [
+                "status" => "ok",
+                "message" => "sucesso",
+                "data" => $client
+            ],
+            200
+        );
+    }
 }
