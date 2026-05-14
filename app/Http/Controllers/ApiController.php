@@ -30,4 +30,42 @@ class ApiController extends Controller
             200
         );
     }
+
+    public function clientById($id) {
+
+        $client = Client::find($id);
+
+        return response()->json(
+            [
+                "status" => "ok",
+                "message" => "sucesso",
+                "data" => $client
+            ],
+            200
+        );
+    }
+
+    public function client(Request $request) {
+        //Check if id provided:
+        if (!$request->id) {
+            return response()->json(
+                [
+                    "status" => "error",
+                    "message" => "Client ID is required."
+                ],
+                400
+            );
+        }
+
+        $client = Client::find($request->id);
+
+        return response()->json(
+            [
+                "status" => "ok",
+                "message" => "sucesso",
+                "data" => $client
+            ],
+            200
+        );
+    }
 }
