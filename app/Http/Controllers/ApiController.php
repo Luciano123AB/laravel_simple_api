@@ -87,4 +87,33 @@ class ApiController extends Controller
             200
         );
     }
+
+    public function updateClient(Request $request) {
+        //Check if id is provided:
+        if (!$request->id) {
+            return response()->json(
+                [
+                    "status" => "error",
+                    "message" => "Client ID is required."
+                ],
+                400
+            );
+        }
+
+        //Update client:
+        $client = Client::find($request->id);
+        
+        $client->name = $request->name;
+        $client->email = $request->email;
+        $client->save();
+
+        return response()->json(
+            [
+                "status" => "ok",
+                "message" => "sucesso",
+                "data" => $client
+            ],
+            200
+        );
+    }
 }
